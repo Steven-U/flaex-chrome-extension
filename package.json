@@ -1,0 +1,11 @@
+{
+  "name": "flaex-companion",
+  "version": "1.0.0",
+  "description": "The AI tool companion Chrome Extension",
+  "main": "manifest.json",
+  "scripts": {
+    "package": "zip -r flaex-companion.zip . -x '*.git*' '.gitignore' 'package.json' 'README.md' 'flaex-companion.zip'"
+  },
+  "author": "Flaex Team",
+  "license": "MIT"
+}

@@ -29,6 +29,20 @@ Since we are in early beta, you can install the extension manually:
 5.  **Pin it:**
     Click the puzzle icon in your toolbar and pin **Flaex Companion** for quick access!
 
+## 📦 Packaging for Publication
+
+To package the extension into a `.zip` file for the Chrome Web Store:
+
+1.  **Add Icons:** Ensure you have added the following icons to the `icons/` folder:
+    - `icon-16.png` (16x16px)
+    - `icon-48.png` (48x48px)
+    - `icon-128.png` (128x128px)
+2.  **Run Package Command:**
+    ```bash
+    npm run package
+    ```
+3.  **Find Zip:** Upload the generated `flaex-companion.zip` file to the [Chrome Web Store Developer Console](https://chrome.google.com/webstore/devconsole).
+
 ---
 
 ## 📖 How to Use

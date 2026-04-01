@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flaex Companion - Detective Mockup</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 800px;
+            background: #050508;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Ambient Glows */
+        .glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+        }
+        .glow-1 { top: -100px; left: -100px; }
+        .glow-2 { bottom: -100px; right: -100px; }
+
+        /* Simulated Browser Window - Dark Mode */
+        .browser {
+            width: 1000px;
+            height: 600px;
+            background: #0f0f14;
+            border-radius: 12px;
+            box-shadow: 0 0 80px rgba(124, 58, 237, 0.1), 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .browser-header {
+            height: 40px;
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+        }
+
+        .dot { width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; }
+        .red { background: #ff5f57; }
+        .yellow { background: #febc2e; }
+        .green { background: #28c840; }
+
+        /* Extension Popup Mockup - Glassmorphism */
+        .extension-popup {
+            position: absolute;
+            top: 50px;
+            right: 20px;
+            width: 300px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            z-index: 100;
+        }
+
+        .extension-popup h1 {
+            font-size: 18px;
+            color: #a78bfa;
+            margin: 0 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            border-radius: 8px;
+            color: white;
+            box-sizing: border-box;
+            margin-bottom: 12px;
+        }
+
+        .btn {
+            background: #7c3aed;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            width: 100%;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+        }
+
+        /* Content Badge Mockup - Glassmorphism */
+        #flaex-badge {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(124, 58, 237, 0.8);
+            backdrop-filter: blur(12px);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.3);
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* Fake Site Content */
+        .site-content {
+            padding: 80px 60px;
+            text-align: center;
+        }
+
+        .site-content h2 {
+            font-size: 42px;
+            color: #ffffff;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .site-content p {
+            font-size: 18px;
+            color: #9ca3af;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .logo-large {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 0 20px rgba(124, 58, 237, 0.4));
+        }
+    </style>
+</head>
+<body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <div class="browser">
+        <div class="browser-header">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+        </div>
+
+        <div class="site-content">
+            <img src="../icons/icon-128.png" class="logo-large" alt="Flaex Logo">
+            <h2>The Detective at Work</h2>
+            <p>Flaex follows you across the web to uncover the best AI tools, alternatives, and community vibes.</p>
+        </div>
+
+        <!-- Simulated Badge -->
+        <div id="flaex-badge">
+            ✨ OpenSource AI on Flaex
+        </div>
+
+        <!-- Simulated Popup -->
+        <div class="extension-popup">
+            <h1><span>✨</span> Flaex Companion</h1>
+            <input type="text" class="search-box" placeholder="Ask the Detective..." value="Best LLM for coding">
+            <button class="btn">Vibe Check</button>
+            <div style="margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px; font-size: 12px; color: #9ca3af;">
+                <p>Analyzing: <b style="color:#a78bfa">OpenSource AI</b></p>
+                <p>Status: <span style="color:#10b981">Verified Titan</span></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
