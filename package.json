@@ -1,6 +1,6 @@
 {
   "name": "flaex-clipper",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Flaex AI Tool Clipper — Save any AI/SaaS tool. Generate real community demand signals for Flaex.",
   "main": "manifest.json",
   "scripts": {

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Flaex Clipper",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Save any AI or SaaS tool you discover. Turn browsing into community signals that help surface what the AI world actually wants.",
   "permissions": [
     "activeTab",
