@@ -1,1 +1,2 @@
-#flaex-badge:hover { transform: scale(1.05); transition: transform 0.2s ease; }
+/* Flaex Clipper badge styles are mostly inline for isolation.
+   This file is kept for future richer injected UI (side panel hints, listed status badges, etc.) */

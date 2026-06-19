@@ -1,83 +1,242 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <meta charset="utf-8" />
   <style>
+    :root { color-scheme: dark; }
     body { 
-        width: 320px; 
-        padding: 0; 
-        margin: 0;
-        background: #0f0f14; 
-        color: #e5e7eb;
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        overflow: hidden;
+      width: 360px; 
+      padding: 0; 
+      margin: 0;
+      background: #0b0b10; 
+      color: #e5e7eb;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
     }
-    .glass-container {
-        padding: 20px;
-        background: rgba(255, 255, 255, 0.03);
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        min-height: 200px;
+    .glass {
+      background: rgba(255,255,255,0.035);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.08);
     }
+    .container { padding: 14px 16px 18px; min-height: 420px; }
     h1 { 
-        font-size: 18px; 
-        color: #a78bfa; 
-        margin: 0 0 15px 0;
-        display: flex;
-        align-items: center;
-        gap: 8px;
+      font-size: 15px; margin: 0 0 10px; display:flex; align-items:center; gap:6px; 
+      color:#2dd4bf; font-weight:600; letter-spacing:-0.2px;
     }
-    .search-box { 
-        width: 100%; 
-        padding: 10px; 
-        background: rgba(0, 0, 0, 0.3);
-        border: 1px solid rgba(167, 139, 250, 0.3);
-        border-radius: 8px; 
-        color: white;
-        outline: none;
-        box-sizing: border-box;
-        transition: border-color 0.2s;
+    .url-bar {
+      font-size:11px; color:#64748b; padding:5px 8px; background:rgba(0,0,0,0.3);
+      border-radius:6px; border:1px solid rgba(148,163,184,0.15); word-break:break-all; margin-bottom:10px;
     }
-    .search-box:focus {
-        border-color: #a78bfa;
+    .section { margin: 10px 0 6px; font-size:10px; text-transform:uppercase; letter-spacing:.6px; color:#64748b; font-weight:600; }
+    .btn {
+      width:100%; border:none; border-radius:8px; padding:10px 12px; font-weight:600; cursor:pointer;
+      font-size:13px; transition:all .1s ease;
     }
-    .btn { 
-        background: #7c3aed; 
-        color: white; 
-        border: none; 
-        padding: 12px; 
-        border-radius: 8px; 
-        width: 100%; 
-        margin-top: 12px; 
-        cursor: pointer; 
-        font-weight: 600;
-        transition: transform 0.1s, background 0.2s;
+    .btn-primary { background:#0d9488; color:white; box-shadow:0 3px 10px rgba(13,148,136,.3); }
+    .btn-primary:hover { background:#0f766e; transform:translateY(-1px); }
+    .btn-secondary {
+      background:rgba(255,255,255,.06); color:#99f6e4; border:1px solid rgba(45,212,191,.35);
     }
-    .btn:hover { background: #6d28d9; transform: translateY(-1px); }
-    .btn:active { transform: translateY(0); }
-    
-    #tool-info { 
-        margin-top: 20px; 
-        border-top: 1px solid rgba(255,255,255,0.1); 
-        padding-top: 15px;
-        font-size: 13px;
-        color: #9ca3af;
-        line-height: 1.5;
+    .btn-secondary:hover { background:rgba(255,255,255,.1); }
+    #header-settings-btn:hover {
+      color: #2dd4bf !important;
+      transform: rotate(30deg);
     }
-    .detective-accent {
-        color: #a78bfa;
-        font-weight: 600;
+    .settings-btn-transition {
+      transition: all 0.2s ease;
     }
+    .btn-danger {
+      background: rgba(239,68,68,0.1);
+      color: #f87171;
+      border: 1px solid rgba(239,68,68,0.3);
+    }
+    .btn-danger:hover {
+      background: rgba(239,68,68,0.2);
+    }
+    .settings-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-bottom: 4px;
+      display: block;
+    }
+    .settings-input-group {
+      margin-bottom: 12px;
+    }
+    .glass-input {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 6px;
+      color: white;
+      padding: 8px 10px;
+      font-size: 12px;
+      width: 100%;
+      box-sizing: border-box;
+      transition: border-color 0.15s ease;
+    }
+    .glass-input:focus {
+      border-color: #2dd4bf;
+      outline: none;
+    }
+    .glass-input::placeholder {
+      color: #4b5563;
+    }
+    .btn-ghost { background:transparent; color:#94a3b8; border:1px solid rgba(148,163,184,.3); padding:6px 10px; font-size:12px; }
+    .status-pill {
+      display:inline-block; font-size:10px; padding:1px 8px; border-radius:999px; margin-bottom:6px;
+    }
+    .listed { background:rgba(16,185,129,.15); color:#34d399; }
+    .unlisted { background:rgba(245,158,11,.15); color:#fbbf24; }
+    .pro-pill { background:rgba(13,148,136,.15); color:#2dd4bf; }
+    .warn-pill { background:rgba(245,158,11,.15); color:#fbbf24; }
+    .danger-pill { background:rgba(239,68,68,.15); color:#f87171; }
+    .card {
+      border:1px solid rgba(255,255,255,.08); border-radius:10px; padding:10px; background:rgba(255,255,255,.015); margin-bottom:8px;
+    }
+    .meta { font-size:11px; color:#94a3b8; }
+    .chip {
+      display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px; font-size:10px;
+      background:rgba(13,148,136,.12); color:#99f6e4; margin:2px;
+    }
+    .chips { display:flex; flex-wrap:wrap; gap:2px; }
+    .input, textarea, select {
+      width:100%; background:rgba(0,0,0,.35); border:1px solid rgba(148,163,184,.25);
+      color:white; border-radius:6px; padding:7px 9px; font-size:12px; box-sizing:border-box;
+    }
+    .input:focus, textarea:focus { border-color:#14b8a6; outline:none; }
+    .row { display:flex; gap:6px; }
+    .success { color:#34d399; font-weight:600; }
+    .hidden { display:none !important; }
+    .small { font-size:11px; }
   </style>
 </head>
 <body>
-  <div class="glass-container">
-    <h1><span>✨</span> Flaex Companion</h1>
-    <input type="text" id="search" class="search-box" placeholder="Ask the Detective...">
-    <button id="search-btn" class="btn">Vibe Check</button>
-    <div id="tool-info">
-      <p>Analyze any <span class="detective-accent">AI Tool</span> instantly. Find better alternatives and check community rankings.</p>
+  <div class="container glass">
+
+    <!-- Header -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h1><span>✂️</span> Flaex Clipper</h1>
+      <button id="header-settings-btn" class="settings-btn-transition" style="background:none; border:none; color:#64748b; cursor:pointer; font-size:16px; padding:4px; display:flex; align-items:center; outline:none;" title="Settings">⚙️</button>
     </div>
+
+    <!-- Current page -->
+    <div id="url-bar" class="url-bar">Detecting current page…</div>
+
+    <!-- FIRST TIME SETUP - Much friendlier -->
+    <div id="token-setup">
+      <div style="text-align:center; padding: 12px 8px 4px;">
+        <div style="font-size:15px; font-weight:600; color:#99f6e4; margin-bottom:4px;">Connect your Flaex account</div>
+        <div class="small meta" style="max-width:240px; margin:0 auto 12px; line-height:1.35;">
+          Save tools from anywhere and help surface what the AI community actually wants.
+        </div>
+      </div>
+
+      <button id="open-settings-btn" class="btn btn-primary" style="margin-bottom:8px;">
+        Open Flaex to get your token
+      </button>
+
+      <div style="text-align:center; margin-bottom:8px;">
+        <a id="already-have-token" href="#" style="font-size:11px; color:#64748b; text-decoration:underline;">I already have a token</a>
+      </div>
+
+      <!-- Hidden simple token paste area -->
+      <div id="token-paste-area" style="display:none;">
+        <input id="token-input" class="input" placeholder="Paste your clp_... token here" style="margin-bottom:8px;" />
+        <button id="save-token-btn" class="btn btn-primary" style="margin-bottom:6px;">Connect</button>
+        
+        <div style="margin-top:10px;">
+          <a id="show-advanced" href="#" style="font-size:10px; color:#64748b;">Advanced settings</a>
+        </div>
+        
+        <!-- Advanced (hidden by default) -->
+        <div id="advanced-area" style="display:none; margin-top:8px;">
+          <div class="small meta" style="margin-bottom:4px;">Convex endpoint (only for developers)</div>
+          <input id="convex-url-input" class="input" value="https://hallowed-finch-683.convex.site" />
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT (after token) -->
+    <div id="main-content" class="hidden">
+
+      <!-- Status -->
+      <div id="status-row" style="margin-bottom:8px"></div>
+
+      <!-- Listed tool info -->
+      <div id="listed-view" class="hidden">
+        <div class="card">
+          <div style="display:flex; align-items:center; gap:8px">
+            <img id="tool-logo" width="28" height="28" style="border-radius:6px; background:#111" />
+            <div style="flex:1; min-width:0">
+              <div id="tool-name" style="font-weight:600; font-size:14px"></div>
+              <div id="tool-meta" class="meta"></div>
+            </div>
+            <div id="tool-rating" style="font-weight:700; color:#2dd4bf"></div>
+          </div>
+          <div id="tool-desc" class="small meta" style="margin-top:6px"></div>
+        </div>
+      </div>
+
+      <!-- Unlisted view -->
+      <div id="unlisted-view" class="hidden">
+        <div class="card">
+          <div class="status-pill unlisted">Not listed yet — saving creates a community signal</div>
+          <div id="unlisted-name" style="font-weight:600"></div>
+          <div id="unlisted-host" class="meta"></div>
+          <div id="unlisted-ai" class="small meta" style="margin-top:4px"></div>
+        </div>
+      </div>
+
+      <!-- Collections -->
+      <div class="section">Add to collections</div>
+      <div id="collections" class="chips" style="margin-bottom:8px"></div>
+
+      <div style="margin-bottom:6px">
+        <input id="custom-collection" class="input" placeholder="Custom collection name (optional)" />
+      </div>
+
+      <textarea id="notes" class="input" rows="2" placeholder="Personal notes (optional)"></textarea>
+
+      <label style="display:flex; align-items:center; gap:6px; margin:8px 0; font-size:12px; color:#94a3b8">
+        <input type="checkbox" id="notify" checked style="accent-color:#0d9488" />
+        Notify me when this tool is listed
+      </label>
+
+      <!-- Primary actions -->
+      <button id="save-btn" class="btn btn-primary">Save to my Flaex</button>
+      <div class="row" style="margin-top:6px">
+        <button id="suggest-btn" class="btn btn-secondary" style="flex:1">Suggest to Flaex</button>
+        <button id="search-btn" class="btn btn-ghost" style="flex:1">Search Flaex</button>
+      </div>
+
+      <div id="result" class="small" style="margin-top:10px; min-height:18px"></div>
+    </div>
+
+    <!-- SETTINGS VIEW -->
+    <div id="settings-view" class="hidden">
+      <div style="font-size:14px; font-weight:600; color:#2dd4bf; margin-bottom:12px; display:flex; align-items:center; gap:6px;">
+        <span>⚙️</span> Settings
+      </div>
+
+      <div class="settings-input-group" style="margin-bottom:16px;">
+        <label class="settings-label" for="settings-token-input">Clipper Token</label>
+        <input id="settings-token-input" class="glass-input" placeholder="Paste your clp_... token here" />
+        <span class="small meta" style="display:block; margin-top:4px;">You can get this from <a id="settings-get-token-link" href="#" style="color:#2dd4bf; text-decoration:underline;">your Flaex account connect page</a>.</span>
+      </div>
+
+      <button id="settings-save-btn" class="btn btn-primary" style="margin-bottom:8px;">Save Settings</button>
+
+      <div class="row">
+        <button id="settings-back-btn" class="btn btn-secondary" style="flex:1">Back</button>
+        <button id="settings-disconnect-btn" class="btn btn-danger" style="flex:1">Disconnect</button>
+      </div>
+
+      <div id="settings-result" class="small" style="margin-top:10px; text-align:center; min-height:18px"></div>
+    </div>
+
   </div>
+
   <script src="popup.js"></script>
 </body>
 </html>

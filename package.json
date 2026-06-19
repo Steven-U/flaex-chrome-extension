@@ -1,10 +1,10 @@
 {
-  "name": "flaex-companion",
-  "version": "1.0.0",
-  "description": "The AI tool companion Chrome Extension",
+  "name": "flaex-clipper",
+  "version": "0.1.0",
+  "description": "Flaex AI Tool Clipper — Save any AI/SaaS tool. Generate real community demand signals for Flaex.",
   "main": "manifest.json",
   "scripts": {
-    "package": "zip -r flaex-companion.zip . -x '*.git*' '.gitignore' 'package.json' 'README.md' 'flaex-companion.zip'"
+    "package": "zip -r flaex-clipper.zip . -x '*.git*' '.gitignore' 'package.json' 'README.md' 'flaex-clipper.zip' 'flaex-companion.zip'"
   },
   "author": "Flaex Team",
   "license": "MIT"

@@ -1,14 +1,28 @@
 {
   "manifest_version": 3,
-  "name": "Flaex Companion",
-  "version": "1.0.0",
-  "description": "Your AI tool companion. Vibe-check tools, find alternatives, and build your stack directly from your browser.",
+  "name": "Flaex Clipper",
+  "version": "0.1.0",
+  "description": "Save any AI or SaaS tool you discover. Turn browsing into community signals that help surface what the AI world actually wants.",
   "permissions": [
     "activeTab",
-    "storage"
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://*.flaex.ai/*",
+    "https://*/*"
   ],
   "action": {
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
   },
   "icons": {
     "16": "icons/icon-16.png",

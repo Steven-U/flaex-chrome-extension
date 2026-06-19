@@ -1,30 +1,68 @@
+// Flaex Clipper — teaser badge + rich page metadata extraction (V0.1+)
+// The popup primarily uses chrome.tabs for URL/title. Content script enables future deep extraction + auth bridge.
+
 function getToolName() {
   const title = document.title || '';
   const h1 = document.querySelector('h1')?.innerText || '';
-  const meta = document.querySelector('meta[name="description"]')?.content || '';
-  
-  if (title.length > 0) return title.split(' - ')[0].split(' | ')[0];
+  if (title.length > 0) return title.split(' - ')[0].split(' | ')[0].trim();
   return h1 || window.location.hostname;
 }
 
-function vibeCheck() {
-  const toolName = getToolName();
-  const currentDomain = window.location.hostname;
-  
-  console.log("Flaex Companion: Vibe-checking " + toolName);
+// === Auth bridge for /clipper/connect page ===
+// This allows the web app to send the token directly to the extension (no manual paste).
+const isAllowedHost = window.location.hostname.includes('flaex.ai') || 
+                      window.location.hostname === 'localhost' || 
+                      window.location.hostname === '127.0.0.1';
 
-  const badge = document.createElement('div');
-  badge.id = 'flaex-badge';
-  badge.innerHTML = `✨ ${toolName} on Flaex`;
-  badge.style.cssText = `position: fixed; bottom: 20px; right: 20px; background: rgba(124, 58, 237, 0.8); backdrop-filter: blur(12px); color: white; padding: 10px 18px; border-radius: 30px; box-shadow: 0 8px 32px rgba(124, 58, 237, 0.3); z-index: 999999; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; cursor: pointer; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid rgba(255,255,255,0.2);`;
-  
-  badge.onmouseover = () => { badge.style.transform = 'translateY(-4px) scale(1.02)'; badge.style.background = 'rgba(124, 58, 237, 0.9)'; badge.style.boxShadow = '0 12px 40px rgba(124, 58, 237, 0.5)'; };
-  badge.onmouseout = () => { badge.style.transform = 'translateY(0) scale(1)'; badge.style.background = 'rgba(124, 58, 237, 0.8)'; badge.style.boxShadow = '0 8px 32px rgba(124, 58, 237, 0.3)'; };
-  badge.onclick = () => { window.open(`https://www.flaex.ai/?q=${encodeURIComponent(toolName)}`, '_blank'); };
+if (isAllowedHost) {
+  window.addEventListener('message', (event) => {
+    // Only accept messages from our own origin for security
+    if (event.origin !== window.location.origin) return;
 
-  document.body.appendChild(badge);
+    const data = event.data;
+    if (data?.type === 'FLAEX_CLIPPER_AUTH' && data.token) {
+      // Forward to background service worker
+      chrome.runtime.sendMessage({ 
+        type: 'SET_CLIPPER_TOKEN', 
+        token: data.token,
+        convexUrl: data.convexUrl
+      });
+
+      // Optional: visual feedback on the page (the connect page handles most of this)
+      console.log('[Flaex Clipper] Token + Convex URL received from web page');
+    }
+  }, false);
 }
 
-if (!window.location.hostname.includes('flaex.ai')) {
-  if (document.readyState === 'complete') { vibeCheck(); } else { window.addEventListener('load', vibeCheck); }
+function extractPageMetadata() {
+  const metaDesc = document.querySelector('meta[name="description"]')?.content || '';
+  const ogDesc = document.querySelector('meta[property="og:description"]')?.content || '';
+  const h1 = document.querySelector('h1')?.innerText?.trim() || '';
+  const favicon = document.querySelector('link[rel~="icon"]')?.href ||
+                  document.querySelector('link[rel="shortcut icon"]')?.href || '';
+
+  // Light pricing / social / contact hints (best-effort, client side)
+  const bodyText = (document.body?.innerText || '').toLowerCase();
+  const hasPricing = /\$|pricing|free|pro|enterprise|monthly|yearly/.test(bodyText.slice(0, 4000));
+
+  const socials = [];
+  document.querySelectorAll('a[href*="twitter.com"],a[href*="x.com"],a[href*="linkedin.com"],a[href*="github.com"]').forEach(a => {
+    if (a.href && socials.length < 4) socials.push(a.href);
+  });
+
+  return {
+    title: document.title,
+    name: getToolName(),
+    h1,
+    description: metaDesc || ogDesc,
+    favicon,
+    hasPricingHint: hasPricing,
+    socials: [...new Set(socials)].slice(0, 3),
+    extractedAt: Date.now(),
+  };
 }
+
+
+
+// Expose for potential future side panel / advanced use
+window.__flaexClipperExtract = extractPageMetadata;
